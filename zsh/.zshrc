@@ -167,3 +167,16 @@ if [ -f '/Users/davidecolombo/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/d
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/Users/davidecolombo/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/davidecolombo/google-cloud-sdk/completion.zsh.inc'; fi
+
+###################################
+# Source Homebrew completion script
+###################################
+
+if type brew &>/dev/null; then
+  FPATH=$(brew --prefix)/share/zsh/site-functions:$FPATH
+  autoload -Uz compinit
+  compinit
+fi
+
+# Export the updated PATH
+export PATH

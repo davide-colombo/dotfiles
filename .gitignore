@@ -15,6 +15,8 @@ zsh/.shell_history/
 zsh/.zsh_completions/
 zsh/.zsh_sessions/
 
+zsh/.zcompdump
+
 #########################
 # SSH configuration files
 #########################
