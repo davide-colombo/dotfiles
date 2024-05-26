@@ -3,7 +3,7 @@ if [ -f "$GITDIR/git.env" ]; then
 	source "$GITDIR/git.env"
 fi
 
-if [ -f "SSHDOTDIR/ssh.env" ]; then
+if [ -f "$SSHDOTDIR/ssh.env" ]; then
 	source "$SSHDOTDIR/ssh.env"
 fi
 

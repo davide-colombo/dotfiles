@@ -73,8 +73,8 @@ alias zfs="e $ZDOTDIR/zfssh"
 # Alias to reload files
 #######################
 alias relza="source $ZDOTDIR/zaliases"
-alias relzp="source $ZDOTDIR/zprofile"
-alias relzr="source $ZDOTDIR/zshrc"
+alias relzp="source $ZDOTDIR/.zprofile"
+alias relzr="source $ZDOTDIR/.zshrc"
 
 #######################
 # Alias to flush screen

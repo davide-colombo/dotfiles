@@ -1,0 +1,27 @@
+# Configuration file for OpenSSH protocol
+
+# https://man.openbsd.org/ssh_config
+
+Host gith
+	HostName github.com
+	User git
+	IdentityFile ${SSH_GITHUB_IDENTITY_FILE}
+
+Host nirv2
+	HostName ${SSH_NIRV2_HOSTNAME}
+	User ${SSH_NIRV2_USER}
+	Port ${SSH_NIRV2_PORT}
+	IdentityFile ${SSH_NIRV2_IDENTITY_FILE}
+
+Host *
+	AddKeysToAgent yes
+	AddressFamily inet
+	FingerprintHash sha256
+	ForwardX11 no
+	KbdInteractiveAuthentication yes
+	LogLevel INFO
+	NoHostAuthenticationForLocalhost no
+	PasswordAuthentication no
+	PermitLocalCommand no
+	PubkeyAuthentication yes
+	RequiredRSASize 2048

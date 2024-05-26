@@ -145,6 +145,14 @@ source "$ZDOTDIR/zfssh"
 ############################
 source "$ZDOTDIR/zloadenv"
 
+########################################
+# Generate SSH config file from template
+########################################
+if [ ! -f "$SSHDOTDIR/sshconfig" ]; then
+    echo "Generating sshconfig file..."
+    /bin/sh "$SSHDOTDIR/generate_sshconfig.sh"
+    echo "Done"
+fi
 ##############
 # Load aliases
 ##############
