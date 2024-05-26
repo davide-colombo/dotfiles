@@ -18,5 +18,6 @@ setopt HIST_SAVE_NO_DUPS
 setopt HIST_VERIFY
 
 setopt PROMPT_SUBST
+setopt EXTENDED_GLOB
 
 unsetopt BEEP

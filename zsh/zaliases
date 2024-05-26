@@ -98,13 +98,13 @@ alias ssha="add_ssh_key "
 #############
 
 # Add everything in the current working directory and create a commit with the message from the user
-alias gsnap="git_add_commit "
+alias gsnap="git_add_commit"
 
 # Squash N commits from HEAD
-alias gsquash="git_squash_n_commits "
+alias gsquash="git_squash_n_commits"
 
 # Show the commit history of the current branch
-alias gh="git_commit_history "
+alias gh="git_commit_history"
 
 # Show branches in the current repository
 alias gb="git_branches "

@@ -50,12 +50,12 @@ git_squash_n_commits() {
 	fi
 	
 	# Safety check if there is at least one argument
-	if [ "$#" -lt 1 ]; then
+	if [ -z "$n" ]; then
 		echo "Error: please provide the number of commits to squash."
 		return 1
 	fi
 
-	if [[ "$n" =~ ^[1-9][0-9]*$ ]]; then
+	if ! [[ "$n" =~ ^[1-9][0-9]*$ ]]; then
 		echo "Error: please provide a valid positive integer as the number of commits to squash."
 		return 1
 	fi
