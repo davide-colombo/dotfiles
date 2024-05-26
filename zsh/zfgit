@@ -1,0 +1,205 @@
+# Function that checks whether the current working directory is a git repository or not
+is_git_repo() {
+
+	if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+		return 0
+	else
+		return 1
+	fi
+}
+
+
+# Function that takes a commit message as input argument and makes a commit
+git_add_commit() {
+
+	local commit_msg="$1"
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+
+	if [ "$#" -lt 1 ]; then
+		echo "Error: please provide a valid commit message."
+		return 1
+	fi
+
+	if [ -z "$commit_msg" ]; then
+		echo "Error: commit message cannot be empty."
+		return 1
+	fi
+
+	if [ "${#commit_msg}" -lt 10 ]; then
+		echo "Error: please provide a meaningful message."
+		return 1
+	fi
+	
+	git add .
+	git commit -m "$commit_msg"
+}
+
+
+# Function that takes a positive integer as the number of commits to squash
+git_squash_n_commits() {
+
+	local n="$1"
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+	
+	# Safety check if there is at least one argument
+	if [ "$#" -lt 1 ]; then
+		echo "Error: please provide the number of commits to squash."
+		return 1
+	fi
+
+	if [[ "$n" =~ ^[1-9][0-9]*$ ]]; then
+		echo "Error: please provide a valid positive integer as the number of commits to squash."
+		return 1
+	fi
+	
+	# Run the interactive rebase
+	git rebase -i HEAD~"$n"
+}
+
+
+# Function to show the git commit history
+git_commit_history() {
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+	
+	local _fmt="(%C(magenta)%h%Creset, %C(bold red)%an%Creset, %C(brightblue)%ar%Creset) - %s"	
+	git log --pretty=format:"$_fmt" --graph
+}
+
+
+# Function that shows all the branches in the current working directory (provided it is a valid git repository)
+git_branches() {
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+
+	local rst="%(color:reset)"
+	local bred="%(color:bold red)"
+	local bty="%(color:brightyellow)"
+	local btb="%(color:brightblue)"
+	local btg="%(color:brightgreen)"
+
+	local h="%(HEAD)"
+	local obj="%(objectname:short)"
+	local ref="%(refname:short)"
+	local upt="%(upstream:trackshort)"
+	local sbj="%(contents:subject)"
+	local author="%(authorname)"
+	local cmt_dt="%(committerdate:relative)"
+
+	local fmt_string="$h [$bred $obj $rst]$bty $ref $rst $btb $upt $rst - $sbj $btg ($author, $cmt_dt)$rst"
+
+	git branch --format="$fmt_string" --sort=-committerdate "$@"
+
+}
+
+
+# Function to unstage all the input arguments
+git_unstage() {
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+
+	if [ "$#" -lt 1 ]; then
+		echo "Error: please provide the name of the file(s) to unstage"
+		return 1
+	fi
+
+	git restore --staged -- "$@"
+	
+}
+
+# Restore files
+git_restore() {
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+
+	if [ "$#" -lt 1 ]; then
+		echo "Error: please provide the name of the file(s) to restore or a '.' to restore them all"
+		return 1
+	fi
+
+	git restore -- "$@"
+
+	echo "Successfully restored files in working directory"
+
+}
+
+
+# Function to get a customized git status
+git_status() {
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+
+	git status --short --branch --untracked-files=normal --ahead-behind	
+}
+
+
+# Function to amend the previous commit
+git_amend_alias() {
+	
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+
+	if [ "$#" -eq 0 ]; then
+		git commit --amend --no-edit
+		return 0
+	fi
+
+	git commit --amend -- "$@"
+
+}
+
+# Switch of create a new branch before switch
+git_switch_or_create(){
+
+	if ! is_git_repo; then
+		echo "NOT A GIT REPOSITORY"
+		return 1
+	fi
+	
+	if [ "$#" -lt 1 ]; then
+		echo "Error: Please, provide a valid git branch name"
+		return 1
+	fi
+
+	local branchname="$1"
+
+	if git rev-parse --verify "$branchname" > /dev/null 2>&1; then
+		echo "Git branch named '$branchname' already exist"
+		git switch "$branchname"
+		return 0
+	fi
+
+	if git check-ref-format --branch "$branchname" 2>/dev/null; then
+		git switch -c "$branchname"
+		echo "Git branch '$branchname' created"
+		return 0
+	else
+		echo "Error: '$branchname' is invalid. Please, provide a valid git branch name."
+		return 1
+	fi
+}

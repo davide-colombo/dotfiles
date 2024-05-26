@@ -1,0 +1,189 @@
+#############################
+# Alias for custom list files
+#############################
+alias ll="/opt/homebrew/bin/gls -A -l -h --group-directories-first --size --si --color=always -F "
+
+##############################
+# Alias for the "tree" command
+##############################
+alias l3="tree -a --prune --filelimit 30 --dirsfirst -c -A -h --si "
+
+############################
+# Alias for nano text editor
+############################
+alias e="/opt/homebrew/bin/nano --rcfile $NANODIR/nanorc "
+alias o="bat "
+
+###############################
+# Alias to open files in VSCode
+###############################
+alias __open_with_visual_studio_code="open -a 'Visual Studio Code' "
+
+######################################
+# Function to open a file or create it
+######################################
+code_or_create() {
+	for arg in "$@"; do
+		if [[ -e "$arg" ]]; then
+			echo "$arg exists.";
+		else
+			touch "$arg";
+		fi
+
+		__open_with_visual_studio_code "$arg"
+	done
+}
+
+##########################################
+# Actual alias to open in VSCode or create
+##########################################
+alias code="code_or_create "
+
+#############################
+# Alias for updating Homebrew
+#############################
+alias brewup="brew update && brew upgrade && brew cleanup"
+
+###################################
+# Aliases to move in the filesystem
+###################################
+alias dot="cd $DOTDIR"
+alias zz="cd $ZDOTDIR"
+alias dd="cd $HOME/Desktop"
+alias dw="cd $HOME/Downloads"
+alias ss="cd $HOME/.ssh"
+
+##############################
+# Aliases to edit useful files
+##############################
+alias ze="e $ZDOTDIR/zshenv"
+alias za="e $ZDOTDIR/zaliases"
+alias zr="e $ZDOTDIR/.zshrc"
+alias zo="e $ZDOTDIR/zoptions"
+alias zp="e $ZDOTDIR/.zprofile"
+alias zl="e $ZDOTDIR/zloadenv"
+alias gc="e $GITDIR/gitconfig"
+alias ssc="e $SSHDOTDIR/sshconfig"
+alias bc="e $BATDOTDIR/batconfig"
+alias nc="e $NANODIR/nanorc"
+alias zfg="e $ZDOTDIR/zfgit"
+alias zfs="e $ZDOTDIR/zfssh"
+
+#######################
+# Alias to reload files
+#######################
+alias relza="source $ZDOTDIR/zaliases"
+alias relzp="source $ZDOTDIR/zprofile"
+alias relzr="source $ZDOTDIR/zshrc"
+
+#######################
+# Alias to flush screen
+#######################
+alias cl="clear"
+
+################################
+# Alias for creating a directory
+################################
+alias newd="create_dir_and_cd "
+
+#####################
+# Aliases for OpenSSH
+#####################
+alias ssho="start_ssh_agent"
+alias sshk="terminate_ssh_agent"
+alias ssha="add_ssh_key "
+
+#############
+# Git aliases
+#############
+
+# Add everything in the current working directory and create a commit with the message from the user
+alias gsnap="git_add_commit "
+
+# Squash N commits from HEAD
+alias gsquash="git_squash_n_commits "
+
+# Show the commit history of the current branch
+alias gh="git_commit_history "
+
+# Show branches in the current repository
+alias gb="git_branches "
+
+# Unstage all files in the staging area
+alias gun="git_unstage "
+
+# Git restore the working tree
+alias groll="git_restore "
+alias grestore="git_restore "
+alias grestore-all="git_restore ."
+
+# Print the current git status
+alias gnow="git_status"
+
+# Add files to the staging area
+alias gadd="git add "
+
+# Amend the last commit
+alias gamend="git_amend_alias "
+
+# Switch or create a new git branch
+alias ggo="git_switch_or_create "
+
+# Git diff head command
+alias gdf="git diff --color-words --unified=3 HEAD"
+
+##############
+# Grep command
+##############
+
+# Alias for case-insensitive grep search
+alias gsi="grep -rni "
+
+# Alias for case-sensitive grep search
+alias gs="grep -rn "
+
+########################
+# Google Cloud Service
+########################
+
+# Function to list files and directories with color coding
+function gsutil_list_files() {
+
+    local BUCKET_PATH="$1"
+    
+    if [[ "$BUCKET_PATH" != gs://* ]]; then
+        echo "Usage: gsl [options] gs://your-bucket-name/path/ ..."
+        return 1
+    fi
+
+    gsutil -m ls "$BUCKET_PATH" | awk '{
+        if ($0 ~ /\/$/) {
+            print "\033[1;34m" $0 "\033[0m"  # Blue color for directories
+        } else {
+            print $0  # Default color for files
+        }
+    }' | sort
+}
+
+# Create an alias to call the function
+alias gsl="gsutil_list_files "
+
+###################################
+# Get the total size of a directory
+###################################
+
+function gsutil_total_size() {
+
+	local BUCKET_PATH="$1"
+
+	if [[ "$BUCKET_PATH" != gs://* ]]; then
+        echo "Usage: gsz [options] gs://your-bucket-name/path/ ..."
+        return 1
+    fi
+
+    echo -e "\nHuman-readable sizes:"
+    gsutil -m du -sh "$BUCKET_PATH" | awk '{print "\033[1;33m" $1 "\033[0m" " " $2}'
+}
+
+# Alias for getting the total size of files in a directory
+alias gsz="gsutil_total_size "

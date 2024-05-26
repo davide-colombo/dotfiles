@@ -1,0 +1,5 @@
+# Root directory of configurations
+export DOTDIR="$HOME/dotfiles"
+
+# Root directory of zsh configurations
+export ZDOTDIR="$DOTDIR/zsh"

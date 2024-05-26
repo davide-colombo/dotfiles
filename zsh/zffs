@@ -1,0 +1,29 @@
+
+create_directory() {
+
+    if [ "$#" -lt 1 ]; then
+        echo "Error: please provide the directory name."
+        return 1
+    fi
+
+    # Check if the input is a valid directory name
+    if [[ ! "$1" =~ ^[a-zA-Z0-9_\-]+$ ]]; then
+        echo "Error: invalid directory name. Use only alphanumeric characters, hyphen, or underscore."
+        return 1
+    fi
+
+    mkdir -p "$1"
+    echo "Directory '$1' created successfully."
+}
+
+
+create_dir_and_cd() {
+    create_directory "$1"
+
+    if [ $? -ne 0 ]; then
+        echo "Error: something went wrong while creating the directory."
+        return 1
+    fi
+
+    cd "$1"
+}

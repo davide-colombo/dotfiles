@@ -1,0 +1,9 @@
+# Load the various environment files
+if [ -f "$GITDIR/git.env" ]; then
+	source "$GITDIR/git.env"
+fi
+
+if [ -f "SSHDOTDIR/ssh.env" ]; then
+	source "$SSHDOTDIR/ssh.env"
+fi
+

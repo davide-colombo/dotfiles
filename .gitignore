@@ -1,0 +1,21 @@
+######################################
+# .env file with sensitive information
+######################################
+**/*.env
+
+########################
+# Git configuration file
+########################
+git/gitconfig
+
+#########################
+# ZSH configuration files
+#########################
+zsh/.shell_history/
+zsh/.zsh_completions/
+zsh/.zsh_sessions/
+
+#########################
+# SSH configuration files
+#########################
+ssh/sshconfig
