@@ -11,8 +11,8 @@ alias l3="tree -a --prune --filelimit 30 --dirsfirst -c -A -h --si "
 ############################
 # Alias for nano text editor
 ############################
-alias e="/opt/homebrew/bin/nano --rcfile $NANODIR/nanorc "
-alias o="bat "
+alias e="/opt/homebrew/bin/nano "
+alias o="/opt/homebrew/bin/bat "
 
 ###############################
 # Alias to open files in VSCode

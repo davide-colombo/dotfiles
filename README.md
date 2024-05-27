@@ -127,3 +127,10 @@ To make the configuration files effective, create symbolic links:
     ```sh
     ln -s $HOME/dotfiles/ssh/sshconfig $HOME/.ssh/config
     ```
+
+4. For nano:
+
+	```sh
+	ln -s $HOME/dotfiles/nano/nanorc $HOME/.nanorc
+	```
+

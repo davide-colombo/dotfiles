@@ -44,12 +44,6 @@ export SSHDOTDIR="$DOTDIR/ssh"
 export GITDIR="$DOTDIR/git"
 
 ##############
-# Nano command
-##############
-export NANODIR="$DOTDIR/nano"
-export NANORC="$NANODIR/nanorc"
-
-##############
 # Less command
 ##############
 export LESS="--use-color -N -R -J --line-num-width 2 --tilde -DNG"
