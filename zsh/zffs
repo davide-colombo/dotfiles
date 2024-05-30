@@ -27,3 +27,19 @@ create_dir_and_cd() {
 
     cd "$1"
 }
+
+# Creates a ZSH function
+find_parallel(){
+
+	if [ "$#" -ne 2 ]; then
+		echo "Usage: f <dir> <target>"
+		return 1
+	fi
+
+	local dir="$1"
+	local target="$2"
+
+	find "$dir" -name "$target" -print0 2>/dev/null | xargs -0 -P 8 -I {} echo "{}"
+
+	return $?
+}

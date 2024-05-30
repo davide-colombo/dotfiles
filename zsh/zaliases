@@ -86,6 +86,11 @@ alias cl="clear"
 ################################
 alias newd="create_dir_and_cd "
 
+##################
+# Find in parallel
+##################
+alias f="find_parallel "
+
 #####################
 # Aliases for OpenSSH
 #####################
