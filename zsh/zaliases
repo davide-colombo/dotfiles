@@ -6,7 +6,7 @@ alias ll="/opt/homebrew/bin/gls -A -l -h --group-directories-first --size --si -
 ##############################
 # Alias for the "tree" command
 ##############################
-alias l3="tree -a --prune --filelimit 30 --dirsfirst -c -A -h --si "
+alias l3="tree -a --prune --filelimit 100 --dirsfirst -c -A -h --si -L 2 "
 
 ############################
 # Alias for nano text editor
@@ -64,7 +64,7 @@ alias zp="e $ZDOTDIR/.zprofile"
 alias zl="e $ZDOTDIR/zloadenv"
 alias gc="e $GITDIR/gitconfig"
 alias ssc="e $SSHDOTDIR/sshconfig"
-alias bc="e $BATDOTDIR/batconfig"
+alias batc="e $BATDOTDIR/batconfig"
 alias nc="e $NANODIR/nanorc"
 alias zfg="e $ZDOTDIR/zfgit"
 alias zfs="e $ZDOTDIR/zfssh"
