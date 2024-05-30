@@ -4,6 +4,12 @@ export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 # Export postgresql commands
 export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 
+# Add GNU coreutils to PATH
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+
+# Add GNU coreutils man pages to MANPATH
+export MANPATH="/opt/homebrew/opt/coreutils/libexec/gnuman:$MANPATH"
+
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
