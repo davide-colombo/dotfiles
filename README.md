@@ -134,3 +134,9 @@ To make the configuration files effective, create symbolic links:
 	ln -s $HOME/dotfiles/nano/nanorc $HOME/.nanorc
 	```
 
+5. For dircolors:
+
+	```sh
+	ln -s $HOME/dotfiles/dircolors/database $HOME/.dircolors
+	```
+
