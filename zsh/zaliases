@@ -1,7 +1,7 @@
 #############################
 # Alias for custom list files
 #############################
-alias ll="/opt/homebrew/bin/gls -A -l -h --group-directories-first --size --si --color=always -F "
+alias ll="/opt/homebrew/bin/gls -A -l -h --group-directories-first --size --si --color=auto -F "
 
 ##############################
 # Alias for the "tree" command
@@ -146,6 +146,12 @@ alias gsi="grep -rni "
 
 # Alias for case-sensitive grep search
 alias gs="grep -rn "
+
+# Alias for case-insensitive word search
+alias grepwi="grep -rnwi "
+
+# Alias for case-sensitive word search
+alias grepw="grep -rnw "
 
 ########################
 # Google Cloud Service

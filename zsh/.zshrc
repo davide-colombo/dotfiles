@@ -186,3 +186,8 @@ fi
 
 # Export the updated PATH
 export PATH
+
+############################
+# Set the LS_COLORS variable
+############################
+eval "$(dircolors ~/.dircolors)"
