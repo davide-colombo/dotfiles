@@ -5,3 +5,6 @@ set number
 
 " show relative numbers
 set relativenumber
+
+" enable syntax highlight
+syntax on
