@@ -14,6 +14,7 @@ git/gitconfig
 zsh/.shell_history/
 zsh/.zsh_completions/
 zsh/.zsh_sessions/
+zsh/.zsh_history
 
 zsh/.zcompdump
 
