@@ -8,3 +8,6 @@ set relativenumber
 
 " enable syntax highlight
 syntax on
+
+" set preferred color scheme
+colorscheme desert
