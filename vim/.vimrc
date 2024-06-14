@@ -11,3 +11,10 @@ syntax on
 
 " set preferred color scheme
 colorscheme desert
+
+" set the viminfo option
+set viminfo='100,f1
+
+" restore the position of the cursor
+au BufReadPost * if line("'\"") > 0 && line("'\"") <= line("$") | exe "normal! g`\"" | endif
+

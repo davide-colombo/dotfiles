@@ -22,3 +22,8 @@ zsh/.zcompdump
 # SSH configuration files
 #########################
 ssh/sshconfig
+
+################
+# MacOs specific
+################
+.DS_Store

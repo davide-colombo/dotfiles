@@ -11,7 +11,7 @@ alias l3="tree -a --prune --filelimit 100 --dirsfirst -c -A -h --si -L 2 "
 ############################
 # Alias for nano text editor
 ############################
-alias e="/opt/homebrew/bin/nano "
+alias e="/usr/bin/vim "
 alias o="/opt/homebrew/bin/bat "
 
 ###############################
@@ -198,3 +198,8 @@ function gsutil_total_size() {
 
 # Alias for getting the total size of files in a directory
 alias gsz="gsutil_total_size "
+
+# Network aliases
+alias net='ifconfig | awk '\''/^[a-zA-Z]/ {if (NR!=1) print ""; printf "%s", $0; next} {printf "%s", $0} END {print ""}'\'' | tr -s '\'' '\'' | sed '\''s/\t/, /g'\'' | sed '\''s/ $//'\'
+
+

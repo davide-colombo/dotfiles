@@ -16,8 +16,8 @@ export ZSH_COMPDUMP="$ZCOMPDIR/.zcompdump-${HOST%.local}-${ZSH_VERSION}"
 #######################
 export ZHISTDIR="$ZDOTDIR/.shell_history"
 export HISTFILE="$ZHISTDIR/.zsh_history"
-export HISTSIZE=1000
-export SAVEHIST=2000
+export HISTSIZE=10000
+export SAVEHIST=10000
 
 #######################
 # Colors for ls command
