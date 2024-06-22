@@ -18,3 +18,9 @@ set viminfo='100,f1
 " restore the position of the cursor
 au BufReadPost * if line("'\"") > 0 && line("'\"") <= line("$") | exe "normal! g`\"" | endif
 
+" Number of spaces for a Tab
+set tabstop=4
+
+" Number of spaces for each auto indentation step
+set shiftwidth=4
+
