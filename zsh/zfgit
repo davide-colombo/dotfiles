@@ -94,8 +94,7 @@ git_branches() {
 
 	local h="%(HEAD)"
 	local obj="%(objectname:short)"
-	local ref="%(refname:short)"
-	local upt="%(upstream:trackshort)"
+	local upt="%(upstream:track)"
 	local sbj="%(contents:subject)"
 	local author="%(authorname)"
 	local cmt_dt="%(committerdate:relative)"
@@ -103,7 +102,9 @@ git_branches() {
 	local tagger="%(taggername)"
 	local tagger_dt="%(taggerdate:relative)"
 
-	local fmt_string="$h [$bred $obj $rst]$bty $ref $rst $btb $upt $rst - $sbj $btg (${author}${tagger}, ${cmt_dt}${tagger_dt})$rst"
+	local ref_label="%(if:equals=refs/tags)%(refname:rstrip=1)%(then)tag %(end)%(refname:short)"
+
+	local fmt_string="$h [$bred $obj $rst]$bty $ref_label $rst $btb $upt $rst - $sbj $btg (${author}${tagger}, ${cmt_dt}${tagger_dt})$rst"
 
 	git for-each-ref --format="$fmt_string" --sort=-committerdate refs/heads refs/tags "$@"
 
