@@ -102,9 +102,9 @@ git_branches() {
 	local tagger="%(taggername)"
 	local tagger_dt="%(taggerdate:relative)"
 
-	local ref_label="%(if:equals=refs/tags)%(refname:rstrip=1)%(then)tag %(end)%(refname:short)"
+	local ref_label="%(if:equals=refs/tags)%(refname:rstrip=1)%(then)${btb}tag: %(refname:short)${rst}%(else)${bty}branch: %(refname:short)${rst}%(end)"
 
-	local fmt_string="$h [$bred $obj $rst]$bty $ref_label $rst $btb $upt $rst - $sbj $btg (${author}${tagger}, ${cmt_dt}${tagger_dt})$rst"
+	local fmt_string="${h} [${bred}${obj}${rst}] ${btg}(${author}${tagger}, ${cmt_dt}${tagger_dt})${rst} ${ref_label} ${btb}${upt}${rst} - ${sbj}"
 
 	git for-each-ref --format="$fmt_string" --sort=-committerdate refs/heads refs/tags "$@"
 
