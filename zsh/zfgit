@@ -102,7 +102,7 @@ git_branches() {
 
 	local fmt_string="$h [$bred $obj $rst]$bty $ref $rst $btb $upt $rst - $sbj $btg ($author, $cmt_dt)$rst"
 
-	git branch --format="$fmt_string" --sort=-committerdate "$@"
+	git for-each-ref --format="$fmt_string" --sort=-committerdate refs/heads refs/tags "$@"
 
 }
 
