@@ -100,7 +100,10 @@ git_branches() {
 	local author="%(authorname)"
 	local cmt_dt="%(committerdate:relative)"
 
-	local fmt_string="$h [$bred $obj $rst]$bty $ref $rst $btb $upt $rst - $sbj $btg ($author, $cmt_dt)$rst"
+	local tagger="%(taggername)"
+	local tagger_dt="%(taggerdate:relative)"
+
+	local fmt_string="$h [$bred $obj $rst]$bty $ref $rst $btb $upt $rst - $sbj $btg (${author}${tagger}, ${cmt_dt}${tagger_dt})$rst"
 
 	git for-each-ref --format="$fmt_string" --sort=-committerdate refs/heads refs/tags "$@"
 
