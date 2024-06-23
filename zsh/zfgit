@@ -155,7 +155,7 @@ git_status() {
 		return 1
 	fi
 
-	git status --short --branch --untracked-files=normal --ahead-behind	
+    git status 
 }
 
 
