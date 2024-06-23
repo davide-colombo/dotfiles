@@ -73,8 +73,8 @@ git_commit_history() {
 		return 1
 	fi
 	
-	local _fmt="(%C(magenta)%h%Creset, %C(bold red)%an%Creset, %C(brightblue)%ar%Creset) - %s"	
-	git log --pretty=format:"$_fmt" --graph
+	local _fmt="(%C(magenta)%h%Creset, %C(bold red)%an%Creset, %C(brightblue)%ar%Creset) - %s %C(bold green)%d%Creset"	
+	git log --pretty=format:"$_fmt" --graph --decorate
 }
 
 
