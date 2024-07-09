@@ -1,0 +1,23 @@
+#############
+# Bash options
+#############
+
+shopt -s autocd
+shopt -s cdspell
+shopt -s histappend
+shopt -s cmdhist
+shopt -s globstar
+
+# Bash history settings
+HISTCONTROL=ignoreboth:erasedups
+HISTIGNORE='&:ls:[bf]g:exit'
+HISTSIZE=10000
+HISTFILESIZE=20000
+PROMPT_COMMAND='history -a'
+
+# Custom prompt
+PS1='\[\e[1;32m\]\u@\h \[\e[1;34m\]\w\[\e[0m\] $ '
+
+# Don't beep
+set bell-style none
+

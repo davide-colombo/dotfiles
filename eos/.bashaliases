@@ -1,0 +1,61 @@
+#############################
+# Alias for custom list files
+#############################
+alias ll="ls -A -l -h --group-directories-first --color=auto"
+
+##############################
+# Alias for the "tree" command
+##############################
+alias l3="tree -a --prune --filelimit 100 --dirsfirst -c -A -h --si -L 2"
+
+############################
+# Alias for text editor
+############################
+alias e="vim"
+
+##############################
+# Aliases to edit useful files
+##############################
+alias ba="e $HOME/.bashaliases"
+alias br="e $HOME/.bashrc"
+alias bo="e $HOME/.bashoptions"
+alias bp="e $HOME/.bash_profile"
+
+#######################
+# Alias to reload files
+#######################
+alias relba="source $HOME/.bashaliases"
+alias relbp="source $HOME/.bash_profile"
+alias relbr="source $HOME/.bashrc"
+
+#######################
+# Alias to flush screen
+#######################
+alias cl="clear"
+
+################################
+# Alias for creating a directory
+################################
+alias newd="mkdir -p"
+
+##################
+# Find in parallel
+##################
+alias f="find . -name"
+
+##############
+# Grep command
+##############
+
+# Alias for case-insensitive grep search
+alias gsi="grep -rni"
+
+# Alias for case-sensitive grep search
+alias gs="grep -rn"
+
+# Alias for case-insensitive word search
+alias grepwi="grep -rnwi"
+
+# Alias for case-sensitive word search
+alias grepw="grep -rnw"
+
