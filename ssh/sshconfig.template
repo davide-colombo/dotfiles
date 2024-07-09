@@ -1,27 +1,16 @@
-# Configuration file for OpenSSH protocol
-
-# https://man.openbsd.org/ssh_config
-
-Host gith
-	HostName github.com
-	User git
-	IdentityFile ${SSH_GITHUB_IDENTITY_FILE}
+Host github
+    HostName github.com
+    User git
+    IdentityFile __GITHUB_IDENTITY_FILE__
 
 Host nirv2
-	HostName ${SSH_NIRV2_HOSTNAME}
-	User ${SSH_NIRV2_USER}
-	Port ${SSH_NIRV2_PORT}
-	IdentityFile ${SSH_NIRV2_IDENTITY_FILE}
+    HostName __NIRV2_HOSTNAME__
+    User __NIRV2_USER__
+    Port __NIRV2_PORT__
+    IdentityFile __NIRV2_IDENTITY_FILE__
 
-Host *
-	AddKeysToAgent yes
-	AddressFamily inet
-	FingerprintHash sha256
-	ForwardX11 no
-	KbdInteractiveAuthentication yes
-	LogLevel INFO
-	NoHostAuthenticationForLocalhost no
-	PasswordAuthentication no
-	PermitLocalCommand no
-	PubkeyAuthentication yes
-	RequiredRSASize 2048
+Host eos
+    HostName __EOS_HOSTNAME__
+    User __EOS_USER__
+    Port __EOS_PORT__
+
