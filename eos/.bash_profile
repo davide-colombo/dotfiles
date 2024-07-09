@@ -18,5 +18,4 @@ export SAVEHIST=10000
 export LS_COLORS="di=1;35:fi=0;92:or=5;31"
 
 # Less command options
-export LESS="--use-color -N -R -J --line-num-width 2 --tilde -DNG"
-
+export LESS="-N -R -J --tilde"
