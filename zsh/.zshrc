@@ -126,6 +126,8 @@ zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "$ZCOMPDIR"
 zstyle ':completion:*' dumpfile "$ZCOMPDIR/.zcompdump-$HOST"
 
+
+
 ##################
 # Load ZSH options
 ##################
@@ -184,10 +186,46 @@ if type brew &>/dev/null; then
   compinit
 fi
 
+###############################
+# Change highlighted text color
+###############################
+
+autoload -U colors && colors
+zstyle ':completion:*:default' list-colors 'ma=48;5;235;1'
+zstyle ':completion:*' menu select
+
 # Export the updated PATH
 export PATH
+
+####################################
+# Gsutil python interpreter settings
+####################################
+
+export CLOUDSDK_PYTHON="/usr/local/bin/python3"
+
+##############
+# CUSTOM XTERM
+##############
+export TERM=xterm-256color-custom
+
 
 ############################
 # Set the LS_COLORS variable
 ############################
 eval "$(dircolors ~/.dircolors)"
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/Users/davidecolombo/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/Users/davidecolombo/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/Users/davidecolombo/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/Users/davidecolombo/miniconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+

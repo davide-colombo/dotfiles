@@ -16,6 +16,11 @@ zsh/.zsh_completions/
 zsh/.zsh_sessions/
 zsh/.zsh_history
 
+################
+# ZSH completion
+################
+zsh/.zcompdump-*
+zsh/.zcompdump-*.zwc
 zsh/.zcompdump
 
 #########################

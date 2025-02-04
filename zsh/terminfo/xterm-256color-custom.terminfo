@@ -1,0 +1,5 @@
+xterm-256color-custom|xterm-256color with custom standout,
+    smso=\E[48;5;235m\E[1m,
+    rmso=\E[0m,
+    use=xterm-256color,
+
