@@ -1,141 +1,31 @@
-# File that contains functions to make it easy to use SSH
-
-
-# Function that checks whether an SSH AGENT is running
+# True if an ssh-agent is alive.
 ssh_agent_running() {
-	if [ -n "$SSH_AGENT_PID" ] && ps -p "$SSH_AGENT_PID" > /dev/null; then
-		echo "SSH agent is running (PID: $SSH_AGENT_PID)"
-		return 0
-	fi
-
-	return 1
+  [[ -n ${SSH_AGENT_PID:-} ]] && kill -0 "$SSH_AGENT_PID" 2>/dev/null
 }
 
-
-# Function to start a new SSH agent
+# Start a new agent if none is running; silent on success.
 start_ssh_agent() {
-
-	if ssh_agent_running; then
-		return 1
-	fi
-
-	eval $(ssh-agent)
-	echo "SSH agent started (PID: $SSH_AGENT_PID)"	
+  ssh_agent_running && return 0
+  eval "$(ssh-agent -s)" >/dev/null
 }
 
-
-# Function to kill the running SSH agent
+# Kill the running agent.
 terminate_ssh_agent() {
-
-	if ssh_agent_running; then
-		eval $(ssh-agent -k)
-		echo "SSH agent has been terminated"
-		return 0
-	fi
-
-	echo "Error: SSH agent is not running"
-	return 1
+  ssh_agent_running || { print -u2 "Error: SSH agent is not running."; return 1; }
+  eval "$(ssh-agent -k)" >/dev/null
 }
 
-
-# Function to check if a running ssh agent contains keys or not
+# Returns non-zero if the agent has no keys.
 ssh_agent_empty() {
-
-	ssh-add -L &> /dev/null
-	local status=$?
-
-	if [ $status -ne 0 ]; then 
-		echo "The agent has not keys"
-		return 1
-	fi
-	
-	return 0
+  ssh-add -l >/dev/null 2>&1
 }
 
-
-# Function to clean up file arguments
-file_exists() {
-
-	local _file="$1"
-	if [ ! -e "$_file" ]; then
-		echo "Error: file '$_file' does not exist"
-		return 1
-	fi
-
-	echo "The string '$_file' exists"
-	return 0
-}
-
-
-# Function to check if a path points to a valid file
-is_file() {
-	local _path="$1"
-	if [ ! -f "$_path" ]; then
-		echo "Error: path '$_path' is not a file"
-		return 1
-	fi
-
-	echo "The string '$_path' is a file"
-	return 0
-}
-
-
-# Function to check if the path points to a readable file
-is_readable() {
-	local _path="$1"
-
-	if [ ! -r "$_path" ]; then
-		echo "Error: path '$_path' is not readable for current user"
-		return 1
-	fi
-
-	echo "The string '$_path' is readable for the current user"
-	return 0
-}
-
-
-# Function to check if a string contains special characters that may be dangerous
-contain_special() {
-	local _string="$1"
-
-	if [[ "$_string" != *[\$\&\;\|\>\<\'\"\*\\\(\)\[\]]* ]]; then
-		echo "The string '$_string' is safe"
-		return 0
-	fi
-
-	echo "WARNING: the string '$_string' contains special characters"
-	return 1
-}
-
-
-# Function to add ssh keys to a running SSH agent
+# Add a private key to the running agent.
 add_ssh_key() {
-
-	local key_to_add="$1"
-
-	if ! ssh_agent_running &> /dev/null; then
-		echo "Error: no ssh agent is running"
-		return 1
-	fi
-	
-	if [ "$#" -lt 1 ]; then
-		echo "Error: please provide a valid SSH private key file"
-		return 1
-	fi
-
-
-
-	if file_exists "$key_to_add" && is_readable "$key_to_add" && is_file "$key_to_add" && contain_special "$key_to_add"; then
-		ssh-add "$key_to_add" > /dev/null
-#		local _status=$?
-		
-#		if [ $_status -ne 0 ]; then
-#			echo "Error while adding key '$key_to_add' to SSH agent"
-#			return 1
-#		fi
-
-		echo "Key '$key_to_add' added to SSH agent"
-	fi
-
-	return 0
+  (( $# >= 1 )) || { print -u2 "Error: provide a private key path."; return 1; }
+  ssh_agent_running || { print -u2 "Error: no SSH agent is running."; return 1; }
+  local key=$1
+  [[ -f $key && -r $key ]] || { print -u2 "Error: '$key' is not a readable file."; return 1; }
+  ssh-add -- "$key"
 }
+
