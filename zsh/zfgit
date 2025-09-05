@@ -1,209 +1,86 @@
-# Function that checks whether the current working directory is a git repository or not
-is_git_repo() {
-
-	if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
-		return 0
-	else
-		return 1
-	fi
+# True if CWD is inside a Git repo.
+_is_git_repo() {
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1
 }
 
-
-# Function that takes a commit message as input argument and makes a commit
 git_add_commit() {
-
-	local commit_msg="$1"
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-
-	if [ "$#" -lt 1 ]; then
-		echo "Error: please provide a valid commit message."
-		return 1
-	fi
-
-	if [ -z "$commit_msg" ]; then
-		echo "Error: commit message cannot be empty."
-		return 1
-	fi
-
-	if [ "${#commit_msg}" -lt 10 ]; then
-		echo "Error: please provide a meaningful message."
-		return 1
-	fi
-	
-	git add .
-	git commit -m "$commit_msg"
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  (( $# >= 1 )) || { print -u2 "Error: provide a commit message."; return 1; }
+  local msg=$1
+  [[ -n $msg ]] || { print -u2 "Error: empty commit message."; return 1; }
+  git add .
+  git commit -m "$msg"
 }
 
-
-# Function that takes a positive integer as the number of commits to squash
 git_squash_n_commits() {
-
-	local n="$1"
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-	
-	# Safety check if there is at least one argument
-	if [ -z "$n" ]; then
-		echo "Error: please provide the number of commits to squash."
-		return 1
-	fi
-
-	if ! [[ "$n" =~ ^[1-9][0-9]*$ ]]; then
-		echo "Error: please provide a valid positive integer as the number of commits to squash."
-		return 1
-	fi
-	
-	# Run the interactive rebase
-	git rebase -i HEAD~"$n"
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  (( $# == 1 )) || { print -u2 "Usage: git_squash_n_commits <N>"; return 1; }
+  local n=$1
+  [[ $n == <-> ]] || { print -u2 "Error: N must be a positive integer."; return 1; }
+  git rebase -i "HEAD~$n"
 }
 
-
-# Function to show the git commit history
 git_commit_history() {
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-	
-	local _fmt="(%C(magenta)%h%Creset, %C(bold red)%an%Creset, %C(brightblue)%ar%Creset) - %s %C(bold green)%d%Creset"	
-	git --no-pager log --pretty=format:"$_fmt" --graph --decorate -n 10
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  local fmt='(%C(magenta)%h%Creset, %C(bold red)%an%Creset, %C(brightblue)%ar%Creset) - %s %C(bold green)%d%Creset'
+  git --no-pager log --pretty=format:"$fmt" --graph --decorate -n 10
 }
 
-
-# Function that shows all the branches in the current working directory (provided it is a valid git repository)
 git_branches() {
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-
-	local rst="%(color:reset)"
-	local bred="%(color:bold red)"
-	local bty="%(color:brightyellow)"
-	local btb="%(color:brightblue)"
-	local btg="%(color:brightgreen)"
-
-	local h="%(HEAD)"
-	local obj="%(objectname:short)"
-	local upt="%(upstream:track)"
-	local sbj="%(contents:subject)"
-	local author="%(authorname)"
-	local cmt_dt="%(committerdate:relative)"
-
-	local tagger="%(taggername)"
-	local tagger_dt="%(taggerdate:relative)"
-
-	local ref_label="%(if:equals=refs/tags)%(refname:rstrip=1)%(then)${btb}tag: %(refname:short)${rst}%(else)${bty}branch: %(refname:short)${rst}%(end)"
-
-	local fmt_string="${h} [${bred}${obj}${rst}] ${btg}(${author}${tagger}, ${cmt_dt}${tagger_dt})${rst} ${ref_label} ${btb}${upt}${rst} - ${sbj}"
-
-	git for-each-ref --format="$fmt_string" --sort=-committerdate refs/heads refs/tags "$@"
-
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  local rst="%(color:reset)"
+  local bred="%(color:bold red)"
+  local bty="%(color:brightyellow)"
+  local btb="%(color:brightblue)"
+  local btg="%(color:brightgreen)"
+  local h="%(HEAD)"
+  local obj="%(objectname:short)"
+  local upt="%(upstream:track)"
+  local sbj="%(contents:subject)"
+  local author="%(authorname)"
+  local cmt_dt="%(committerdate:relative)"
+  local tagger="%(taggername)"
+  local tagger_dt="%(taggerdate:relative)"
+  local ref_label="%(if:equals=refs/tags)%(refname:rstrip=1)%(then)${btb}tag: %(refname:short)${rst}%(else)${bty}branch: %(refname:short)${rst}%(end)"
+  local fmt_string="${h} [${bred}${obj}${rst}] ${btg}(${author}${tagger}, ${cmt_dt}${tagger_dt})${rst} ${ref_label} ${btb}${upt}${rst} - ${sbj}"
+  git for-each-ref --format="$fmt_string" --sort=-committerdate refs/heads refs/tags "$@"
 }
 
-
-# Function to unstage all the input arguments
 git_unstage() {
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-
-	if [ "$#" -lt 1 ]; then
-		echo "Error: please provide the name of the file(s) to unstage"
-		return 1
-	fi
-
-	git restore --staged -- "$@"
-	
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  (( $# >= 1 )) || { print -u2 "Error: provide files to unstage."; return 1; }
+  git restore --staged -- "$@"
 }
 
-# Restore files
 git_restore() {
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-
-	if [ "$#" -lt 1 ]; then
-		echo "Error: please provide the name of the file(s) to restore or a '.' to restore them all"
-		return 1
-	fi
-
-	git restore -- "$@"
-
-	echo "Successfully restored files in working directory"
-
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  (( $# >= 1 )) || { print -u2 "Error: provide files or '.' to restore."; return 1; }
+  git restore -- "$@"
 }
 
-
-# Function to get a customized git status
 git_status() {
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-
-    git status 
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  git status
 }
 
-
-# Function to amend the previous commit
 git_amend_alias() {
-	
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-
-	if [ "$#" -eq 0 ]; then
-		git commit --amend --no-edit
-		return 0
-	fi
-
-	git commit --amend -- "$@"
-
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  if (( $# == 0 )); then
+    git commit --amend --no-edit
+  else
+    git commit --amend -- "$@"
+  fi
 }
 
-# Switch of create a new branch before switch
-git_switch_or_create(){
-
-	if ! is_git_repo; then
-		echo "NOT A GIT REPOSITORY"
-		return 1
-	fi
-	
-	if [ "$#" -lt 1 ]; then
-		echo "Error: Please, provide a valid git branch name"
-		return 1
-	fi
-
-	local branchname="$1"
-
-	if git rev-parse --verify "$branchname" > /dev/null 2>&1; then
-		echo "Git branch named '$branchname' already exist"
-		git switch "$branchname"
-		return 0
-	fi
-
-	if git check-ref-format --branch "$branchname" 2>/dev/null; then
-		git switch -c "$branchname"
-		echo "Git branch '$branchname' created"
-		return 0
-	else
-		echo "Error: '$branchname' is invalid. Please, provide a valid git branch name."
-		return 1
-	fi
+git_switch_or_create() {
+  _is_git_repo || { print -u2 "Error: not a Git repository."; return 1; }
+  (( $# >= 1 )) || { print -u2 "Error: provide a branch name."; return 1; }
+  local branch=$1
+  if git rev-parse --verify "$branch" >/dev/null 2>&1; then
+    git switch "$branch"
+    return
+  fi
+  git check-ref-format --branch "$branch" >/dev/null 2>&1 || { print -u2 "Error: invalid branch name."; return 1; }
+  git switch -c "$branch"
 }
+
