@@ -1,34 +1,31 @@
-######################################
-# .env file with sensitive information
-######################################
+# === Sensitive files ===
 **/*.env
-
-########################
-# Git configuration file
-########################
 git/gitconfig
+ssh/sshconfig
 
-#########################
-# ZSH configuration files
-#########################
+# === ZSH runtime artifacts ===
 zsh/.shell_history/
 zsh/.zsh_completions/
 zsh/.zsh_sessions/
 zsh/.zsh_history
-
-################
-# ZSH completion
-################
-zsh/.zcompdump-*
-zsh/.zcompdump-*.zwc
 zsh/.zcompdump
+zsh/.zcompdump-*
+*.zwc
 
-#########################
-# SSH configuration files
-#########################
-ssh/sshconfig
+# === Local overrides (machine-specific) ===
+zsh/zlocal
 
-################
-# MacOs specific
-################
+# === Backups ===
+zsh/backups/
+
+# === macOS ===
 .DS_Store
+
+# === Editor / OS junk ===
+*.swp
+*.swo
+*~
+.*.un~
+
+# === Misc ===
+cleanup_log_*.md

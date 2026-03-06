@@ -1,4 +1,0 @@
-# .zshenv
-export DOTDIR="$HOME/dotfiles"
-export ZDOTDIR="$DOTDIR/zsh"
-

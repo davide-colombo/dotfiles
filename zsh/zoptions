@@ -3,10 +3,18 @@
 #############
 setopt AUTO_CD
 setopt AUTO_PUSHD PUSHD_IGNORE_DUPS
-setopt INC_APPEND_HISTORY
+setopt EXTENDED_HISTORY
+setopt SHARE_HISTORY
 setopt HIST_EXPIRE_DUPS_FIRST HIST_FIND_NO_DUPS HIST_IGNORE_ALL_DUPS
 setopt HIST_IGNORE_SPACE HIST_NO_FUNCTIONS HIST_REDUCE_BLANKS HIST_SAVE_NO_DUPS HIST_VERIFY
 setopt PROMPT_SUBST
 setopt EXTENDED_GLOB
 unsetopt BEEP
+
+# Prefix-based history search with arrow keys
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey "^[[A" up-line-or-beginning-search
+bindkey "^[[B" down-line-or-beginning-search
 

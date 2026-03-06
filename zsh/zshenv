@@ -1,5 +1,21 @@
 # Root directory of configurations
 export DOTDIR="$HOME/dotfiles"
 
+export EDITOR="/usr/bin/vim"
+export VISUAL="/usr/bin/vim"
+
 # Root directory of zsh configurations
 export ZDOTDIR="$DOTDIR/zsh"
+
+#########################
+# Completion cache
+#########################
+export ZCOMPDIR="$ZDOTDIR/.zsh_completions"
+export ZSH_COMPDUMP="$ZCOMPDIR/.zcompdump-${HOST%.local}-${ZSH_VERSION}"
+
+#######################
+# History
+#######################
+export HISTFILE="$ZDOTDIR/.zsh_history"
+export HISTSIZE=200000
+export SAVEHIST=200000

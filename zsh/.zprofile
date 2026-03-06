@@ -3,20 +3,6 @@
 ########
 export LANG=en_US.UTF-8
 
-#########################
-# Completion directories
-#########################
-export ZCOMPDIR="$ZDOTDIR/.zsh_completions"
-export ZSH_COMPDUMP="$ZCOMPDIR/.zcompdump-${HOST%.local}-${ZSH_VERSION}"
-
-#######################
-# History
-#######################
-export ZHISTDIR="$ZDOTDIR/.shell_history"
-export HISTFILE="$ZHISTDIR/.zsh_history"
-export HISTSIZE=10000
-export SAVEHIST=10000
-
 #######################
 # Colors for `ls`
 #######################
@@ -43,3 +29,7 @@ export GITDIR="$DOTDIR/git"
 export LESS="--use-color -N -R -J --line-num-width 2 --tilde -DNG"
 export BATDOTDIR="$DOTDIR/bat"
 
+#########
+# TeX
+#########
+export PATH="/Library/TeX/texbin:$PATH"

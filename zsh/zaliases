@@ -1,7 +1,7 @@
 #############################
 # Listing helpers
 #############################
-alias ll="/opt/homebrew/bin/gls -A -l -h --group-directories-first --size --si --color=auto -F "
+alias ll="/opt/homebrew/bin/gls -A -l --human-readable --si --group-directories-first --sort=extension --color=auto -F"
 alias l3="tree -a --prune --filelimit 100 --dirsfirst -c -A -h --si -L 2 "
 
 ############################
@@ -26,7 +26,7 @@ alias code="code_or_create "
 ###################################
 # Quick cd
 ###################################
-alias dot="cd $DOTDIR"
+#alias dot="cd $DOTDIR"
 alias zz="cd $ZDOTDIR"
 alias dd="cd $HOME/Desktop"
 alias dw="cd $HOME/Downloads"
@@ -60,6 +60,11 @@ alias relzr="source $ZDOTDIR/.zshrc"
 alias cl="clear"
 alias newd="create_dir_and_cd "
 alias f="find_parallel "
+
+#######################
+# Homebrew
+#######################
+alias brewup='brew update && brew upgrade && brew upgrade --cask && brew autoremove && brew cleanup --prune=all -s && brew doctor'
 
 #####################
 # SSH helpers
@@ -117,3 +122,31 @@ alias gsz="gsutil_total_size "
 # Network info
 alias net='ifconfig | awk '\''/^[a-zA-Z]/ {if (NR!=1) print ""; printf "%s", $0; next} {printf "%s", $0} END {print ""}'\'' | tr -s '\'' '\'' | sed '\''s/\t/, /g'\'' | sed '\''s/ $//'\'
 
+
+#########################
+# Conda shortcuts
+#########################
+alias ca='conda activate'
+alias cda='conda deactivate'
+alias cel='conda env list'
+
+#########################
+# Pipeline shortcuts
+#########################
+alias runpipe='python run_pipeline.py -c'
+
+#########################
+# Remote server
+#########################
+alias labssh='ssh lab'
+
+#########################
+# Python compatibility
+#########################
+alias python='python3'
+alias pip='pip3'
+
+#########################
+# GNU tool preferences
+#########################
+alias awk='gawk'
