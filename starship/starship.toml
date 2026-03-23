@@ -1,82 +1,37 @@
-# Starship prompt — optimized for bioinformatics workflow
-# Apple Terminal compatible (no Nerd Font glyphs)
-
-format = """
-$hostname\
-$directory\
-$git_branch\
-$git_status\
-$conda\
-$python\
-$cmd_duration\
-$line_break\
-$character"""
-
-# Show hostname only when connected via SSH (so you know you are on the remote)
-[hostname]
-ssh_only = true
-format = "[$hostname]($style) "
-style = "bold red"
+format = """$directory$git_branch$git_status$conda$character"""
+add_newline = false
 
 [directory]
+style = "bold black"
 truncation_length = 3
 truncate_to_repo = true
-style = "bold cyan"
+format = "[$path]($style) "
 
 [git_branch]
-format = "[$symbol$branch(:$remote_branch)]($style) "
-symbol = ""
-style = "bold purple"
+format = "[$branch]($style) "
+style = "bold #D4620A"
 
 [git_status]
-format = '([$all_status$ahead_behind]($style) )'
-style = "bold yellow"
+format = "[$all_status$ahead_behind]($style)"
+style = "#D4620A"
+
+[git_metrics]
+disabled = true
 
 [conda]
-format = "[$symbol$environment]($style) "
-symbol = "conda:"
-style = "bold green"
+format = "[$environment]($style) "
+style = "#D4620A"
 ignore_base = true
 
-[python]
-format = "[py:$version]($style) "
-style = "bold blue"
-detect_extensions = []
-detect_files = []
-detect_folders = []
-
-[cmd_duration]
-min_time = 5_000
-format = "[$duration]($style) "
-style = "bold yellow"
-show_notifications = false
-
 [character]
-success_symbol = "[>](bold green)"
+success_symbol = "[>](bold black)"
 error_symbol = "[>](bold red)"
 
-# Disable modules not needed
-[aws]
+[package]
 disabled = true
-[gcloud]
-disabled = true
-[docker_context]
-disabled = true
+
 [nodejs]
 disabled = true
-[rust]
-disabled = true
-[golang]
-disabled = true
-[java]
-disabled = true
-[ruby]
-disabled = true
-[php]
-disabled = true
-[terraform]
-disabled = true
-[kubernetes]
-disabled = true
-[package]
+
+[python]
 disabled = true
