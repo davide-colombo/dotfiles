@@ -41,7 +41,7 @@ zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "$ZCOMPDIR"
 zstyle ':completion:*' dumpfile "$ZSH_COMPDUMP"
 zstyle ':completion:*' menu select
-zstyle ':completion:*:default' list-colors 'ma=48;5;235;1'
+zstyle ':completion:*:default' list-colors 'ma=48;5;252;1'
 export ZSH_CACHE_DIR="$ZCOMPDIR"
 
 ################
