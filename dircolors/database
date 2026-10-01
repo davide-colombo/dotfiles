@@ -1,51 +1,206 @@
-# Base types (start from GNU defaults; tweak as needed)
-NORMAL 00
-FILE 00
-DIR 01;34
-LINK 01;35
-FIFO 40;33
-SOCK 01;35
-BLK 40;33;01
-CHR 40;33;01
-ORPHAN 40;31;01
-MISSING 00
-EXEC 01;32
+# dircolors — tuned for Stone light terminal (#E4E3E0 background)
+# Install: cp this file to ~/.dircolors
+# Loaded by: eval "$(gdircolors -b ~/.dircolors)" in .zshrc
 
-# Hidden items (dotfiles and dotdirs): bold red
-.* 01;31
+# === Global defaults ===
+RESET                 0
+NORMAL                00
+FILE                  00                # regular file: default foreground
+DIR                   01;34             # directory: bold blue
+LINK                  36                # symlink: cyan
+MULTIHARDLINK         04;36             # multi-hardlink: underlined cyan
+FIFO                  33               # pipe: yellow
+SOCK                  01;35             # socket: bold magenta
+DOOR                  01;35             # door (Solaris): bold magenta
+BLK                   01;33;40          # block device: bold yellow on black
+CHR                   01;33;40          # char device: bold yellow on black
+ORPHAN                31;40             # orphan symlink: red on black
+MISSING               01;31;40          # missing target: bold red on black
+SETUID                37;41             # setuid: white on red
+SETGID                30;43             # setgid: black on yellow
+STICKY                37;44             # sticky bit: white on blue
+OTHER_WRITABLE        34;42             # other-writable dir: blue on green
+STICKY_OTHER_WRITABLE 30;42             # sticky + other-writable: black on green
+EXEC                  01;32             # executable: bold green
 
-# Bioinformatics extensions
-*.fasta 01;35
-*.fa    01;35
-*.fastq 01;36
-*.fq    01;36
-*.bam   01;33
-*.sam   01;33
-*.vcf   01;32
-*.pdb   36
+# === Archives / compressed ===
+.tar    00;31
+.tgz    00;31
+.arc    00;31
+.arj    00;31
+.taz    00;31
+.lha    00;31
+.lz4    00;31
+.lzh    00;31
+.lzma   00;31
+.tlz    00;31
+.txz    00;31
+.tzo    00;31
+.t7z    00;31
+.zip    00;31
+.z      00;31
+.dz     00;31
+.gz     00;31
+.lrz    00;31
+.lz     00;31
+.lzo    00;31
+.xz     00;31
+.zst    00;31
+.tzst   00;31
+.bz2    00;31
+.bz     00;31
+.tbz    00;31
+.tbz2   00;31
+.tz     00;31
+.deb    00;31
+.rpm    00;31
+.jar    00;31
+.war    00;31
+.ear    00;31
+.sar    00;31
+.rar    00;31
+.alz    00;31
+.ace    00;31
+.zoo    00;31
+.cpio   00;31
+.7z     00;31
+.rz     00;31
+.cab    00;31
+.wim    00;31
+.swm    00;31
+.dwm    00;31
+.esd    00;31
 
-# Common dev/docs/data
-*.py    00;32
-*.sh    00;33
-*.md    01;37
-*.csv   00;34
-*.tsv   00;34
+# === Images ===
+.jpg    00;35
+.jpeg   00;35
+.mjpg   00;35
+.mjpeg  00;35
+.gif    00;35
+.bmp    00;35
+.pbm    00;35
+.pgm    00;35
+.ppm    00;35
+.tga    00;35
+.xbm    00;35
+.xpm    00;35
+.tif    00;35
+.tiff   00;35
+.png    00;35
+.svg    00;35
+.svgz   00;35
+.mng    00;35
+.pcx    00;35
+.webp   00;35
+.ico    00;35
 
-# Archives/compressed
-*.tar   01;31
-*.gz    01;31
-*.bz2   01;31
-*.xz    01;31
-*.zip   01;31
+# === Audio ===
+.aac    00;36
+.au     00;36
+.flac   00;36
+.m4a    00;36
+.mid    00;36
+.midi   00;36
+.mka    00;36
+.mp3    00;36
+.mpc    00;36
+.ogg    00;36
+.ra     00;36
+.wav    00;36
+.oga    00;36
+.opus   00;36
+.spx    00;36
+.xspf   00;36
 
-# --- Documents & Web (distinct colors) ---
-*.html     00;35
-*.htm      00;35
-*.pdf      00;31
-*.md       00;36
-*.markdown 00;36
-*.doc      00;34
-*.docx     00;34
-*.xls      00;32
-*.xlsx     00;32
+# === Video ===
+.mov    01;35
+.mpg    01;35
+.mpeg   01;35
+.m2v    01;35
+.mkv    01;35
+.webm   01;35
+.ogm    01;35
+.mp4    01;35
+.m4v    01;35
+.mp4v   01;35
+.vob    01;35
+.qt     01;35
+.nuv    01;35
+.wmv    01;35
+.asf    01;35
+.rm     01;35
+.rmvb   01;35
+.flc    01;35
+.avi    01;35
+.fli    01;35
+.flv    01;35
+.gl     01;35
+.dl     01;35
+.xcf    01;35
+.xwd    01;35
+.yuv    01;35
+.cgm    01;35
+.emf    01;35
+.ogv    01;35
+.ogx    01;35
 
+# === Source code / config (muted green — distinguishable but not loud) ===
+.py     00;32
+.ts     00;32
+.tsx    00;32
+.js     00;32
+.jsx    00;32
+.rs     00;32
+.go     00;32
+.c      00;32
+.h      00;32
+.cpp    00;32
+.hpp    00;32
+.java   00;32
+.rb     00;32
+.pl     00;32
+.sh     00;32
+.zsh    00;32
+.bash   00;32
+.fish   00;32
+.lua    00;32
+.vim    00;32
+.el     00;32
+.r      00;32
+.R      00;32
+.swift  00;32
+.kt     00;32
+
+# === Config / data files (yellow-brown — warm neutral) ===
+.json   00;33
+.yaml   00;33
+.yml    00;33
+.toml   00;33
+.ini    00;33
+.cfg    00;33
+.conf   00;33
+.xml    00;33
+.csv    00;33
+.tsv    00;33
+
+# === Documentation / text (default — no color, blends with regular files) ===
+.md     00
+.txt    00
+.rst    00
+.org    00
+.tex    00
+.log    00
+
+# === Build / lock files (dimmed — de-emphasize noise) ===
+.lock   02
+.map    02
+.min.js 02
+.min.css 02
+.d.ts   02
+.pyc    02
+.pyo    02
+.o      02
+.a      02
+.so     02
+.dylib  02
+.class  02
