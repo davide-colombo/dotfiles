@@ -1,0 +1,152 @@
+# ============================================================
+# GHOSTTY — macOS development configuration
+# ============================================================
+
+# ------------------------------------------------------------
+# APPEARANCE
+# ------------------------------------------------------------
+
+# Change this to whichever theme you choose.
+theme = Symfonic
+
+# Ghostty's default font is already excellent.
+# 14 pt is comfortable on a Mac display without wasting space.
+font-size = 14
+
+# Small amount of breathing room around terminal content.
+window-padding-x = 10
+window-padding-y = 8
+
+# Distribute unavoidable fractional padding evenly.
+window-padding-balance = true
+
+# Make the title bar visually part of the terminal.
+macos-titlebar-style = transparent
+
+# Keep native macOS traffic-light controls.
+macos-window-buttons = visible
+
+minimum-contrast = 1.5
+
+
+# ------------------------------------------------------------
+# CURSOR
+# ------------------------------------------------------------
+
+# Shell integration may automatically switch the cursor
+# to a bar while you're at the shell prompt.
+cursor-style = block
+
+# No blinking distraction.
+cursor-style-blink = false
+
+
+# ------------------------------------------------------------
+# SHELL INTEGRATION
+# ------------------------------------------------------------
+
+# Automatically detect zsh and enable Ghostty integration.
+# This provides prompt tracking, working-directory reporting,
+# better resize behavior, etc.
+shell-integration = detect
+
+# Defaults (cursor, title, path) plus:
+#  ssh-env: SSH sessions get TERM=xterm-256color (remote hosts lack xterm-ghostty),
+#           replacing the old `export TERM=xterm-256color` in .zshrc
+#  sudo:    keep Ghostty's terminfo under sudo
+shell-integration-features = ssh-env,sudo
+
+
+# ------------------------------------------------------------
+# WORKING DIRECTORY
+# ------------------------------------------------------------
+
+# Normal launches start in your home directory.
+working-directory = home
+
+# New windows/tabs/splits opened from an existing terminal
+# inherit that terminal's directory.
+window-inherit-working-directory = true
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+
+
+# ------------------------------------------------------------
+# WINDOW BEHAVIOR
+# ------------------------------------------------------------
+
+# Let macOS/Ghostty use normal state-restoration behavior.
+window-save-state = default
+
+# If you temporarily change font size with Cmd +/-,
+# new terminals inherit that size.
+window-inherit-font-size = true
+
+# Keep VSync enabled.
+# Do NOT disable this just to chase theoretical latency.
+window-vsync = true
+
+
+# ------------------------------------------------------------
+# macOS KEYBOARD
+# ------------------------------------------------------------
+
+# LEFT Option = Alt/Meta for shell and TUI shortcuts (word jumps, Alt+key).
+# RIGHT Option keeps typing characters on the Italian layout (@ # [ ] { } ~).
+# (`true` made both keys Alt, which blocked those characters.)
+macos-option-as-alt = left
+
+
+# ------------------------------------------------------------
+# QUICK TERMINAL
+# ------------------------------------------------------------
+
+# Cmd+` summons Ghostty from anywhere in macOS.
+# This global shortcut requires Accessibility permission.
+keybind = global:cmd+backquote=toggle_quick_terminal
+
+# Drop down from the top of the current display.
+quick-terminal-position = top
+
+# 40% of screen height.
+quick-terminal-size = 40%
+
+# Hide when you switch to another application.
+quick-terminal-autohide = true
+
+# Follow you between macOS Spaces/desktops.
+quick-terminal-space-behavior = move
+
+# Use whichever display is currently active.
+quick-terminal-screen = main
+
+# Very short animation.
+quick-terminal-animation-duration = 0.15
+
+
+# ------------------------------------------------------------
+# UPDATES
+# ------------------------------------------------------------
+
+# Download stable updates automatically, but don't install
+# or restart Ghostty while you're working.
+auto-update = download
+auto-update-channel = stable
+
+
+# ------------------------------------------------------------
+# WORKFLOW (Claude Code, Codex, long commands)
+# ------------------------------------------------------------
+
+# Desktop notification when a command that ran 10 s or more finishes
+# while you are looking at another window/tab.
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 10s
+notify-on-command-finish-action = notify
+
+# 50 MB of scrollback per terminal (default 10 MB; allocated lazily),
+# useful for long agent sessions.
+scrollback-limit = 50000000
+
+# Hide the mouse pointer while typing.
+mouse-hide-while-typing = true

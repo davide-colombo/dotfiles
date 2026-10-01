@@ -1,0 +1,30 @@
+#####################################################################
+# zpath — PATH, MANPATH, FPATH (idempotent; safe to source twice)
+# Sourced by .zprofile (login shells: Ghostty tabs, `zsh -lc` used by
+# agent CLIs) AFTER macOS /etc/zprofile's path_helper, and by .zshrc for
+# non-login interactive shells. Homebrew + GNU tools + ~/.local/bin first.
+#####################################################################
+typeset -U path PATH fpath FPATH
+
+() {
+  local hb=/opt/homebrew
+  [[ -d $hb ]] || hb=/usr/local                      # Intel macOS
+  local -a front=(
+    $hb/bin $hb/sbin
+    $hb/opt/{coreutils,gnu-sed,findutils,grep,gnu-tar}/libexec/gnubin
+    $HOME/.local/bin
+  )
+  path=( ${^front}(N-/) $path /Library/TeX/texbin(N-/) )   # (N-/): only dirs that exist
+  fpath=( $hb/share/zsh-completions(N-/) $hb/share/zsh/site-functions(N-/) $fpath )
+
+  # MANPATH: a trailing ':' keeps the system default man directories.
+  local gnuman=$hb/opt/coreutils/libexec/gnuman
+  if [[ -d $gnuman && ":$MANPATH:" != *":$gnuman:"* ]]; then
+    export MANPATH="$gnuman:${MANPATH#:}"
+  fi
+
+  local zlibpc=$hb/opt/zlib/lib/pkgconfig
+  if [[ -d $zlibpc && ":$PKG_CONFIG_PATH:" != *":$zlibpc:"* ]]; then
+    export PKG_CONFIG_PATH="$zlibpc${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+  fi
+}

@@ -1,71 +1,75 @@
-###########
-# Early init
-###########
-# Ensure required dirs exist before compinit runs.
-mkdir -p -- "$ZCOMPDIR"
+#####################################################################
+# ~/dotfiles/zsh/.zshrc — interactive shells (no Oh My Zsh; everything
+# that was used from it is defined natively below or in zoptions/zaliases)
+#####################################################################
 
-# Use Zsh arrays and dedup.
-typeset -U path PATH
-typeset -U fpath FPATH
-typeset -U manpath MANPATH
+# PATH for non-login interactive shells (login shells got it from .zprofile)
+[[ -o login ]] || source "$ZDOTDIR/zpath"
 
-#####################
-# PATH and MANPATH
-#####################
-path=(
-  /opt/homebrew/bin
-  /opt/homebrew/sbin
-  /opt/homebrew/opt/coreutils/libexec/gnubin
-  /opt/homebrew/opt/gnu-sed/libexec/gnubin
-  /opt/homebrew/opt/findutils/libexec/gnubin
-  /opt/homebrew/opt/grep/libexec/gnubin
-  /opt/homebrew/opt/gnu-tar/libexec/gnubin
-  "$HOME/.local/bin"
-  $path
-)
+# Cache dir for generated init scripts (regenerated when their sources change)
+_zcache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+[[ -d $_zcache ]] || mkdir -p -- "$_zcache"
+[[ -d $ZCOMPDIR ]] || mkdir -p -- "$ZCOMPDIR"
 
-manpath=(
-  /opt/homebrew/opt/coreutils/libexec/gnuman
-  $manpath
-)
+################
+# Options, keys
+################
+source "$ZDOTDIR/zoptions"
 
-# pkg-config (keep additive, avoid duplicates)
-export PKG_CONFIG_PATH="/opt/homebrew/opt/zlib/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+##########################
+# LS_COLORS (cached gdircolors output; single source of colours)
+##########################
+() {
+  local dc=${commands[gdircolors]:-$commands[dircolors]} cache=$_zcache/dircolors.zsh
+  [[ -n $dc ]] || return 0
+  if [[ ! -s $cache || $HOME/.dircolors -nt $cache || $dc -nt $cache ]]; then
+    { "$dc" -b "$HOME/.dircolors" 2>/dev/null || "$dc" -b } >| "$cache"
+  fi
+  source "$cache"
+}
 
-#############################
-# Completion styles (pre-OMZ)
-#############################
-# Cache and dump location before compinit runs.
+#############
+# Completion
+#############
 zmodload zsh/complist
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "$ZCOMPDIR"
-zstyle ':completion:*' dumpfile "$ZSH_COMPDUMP"
 zstyle ':completion:*' menu select
-zstyle ':completion:*:default' list-colors 'ma=48;5;252;1'
-export ZSH_CACHE_DIR="$ZCOMPDIR"
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' special-dirs true
+zstyle ':completion:*:cd:*' tag-order local-directories directory-stack path-directories
+zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#) ([0-9a-z-]#)*=01;34=0=01'
+# Menu colours = the same LS_COLORS as `ls`, plus the highlighted selection
+zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS} 'ma=48;5;252;1'
+
+# compinit: fast path (-C, no security scan) when the dump is < 24 h old,
+# full check otherwise; the dump is byte-compiled for faster loading.
+autoload -Uz compinit
+() {
+  local dump=$ZSH_COMPDUMP
+  if [[ -n $dump(#qN.mh-24) ]]; then
+    compinit -C -d "$dump"
+  else
+    compinit -i -d "$dump" && touch "$dump"
+  fi
+  [[ -s $dump && ( ! -s $dump.zwc || $dump -nt $dump.zwc ) ]] && zcompile -R -- "$dump.zwc" "$dump"
+}
 
 ################
-# Oh My Zsh
+# Functions
 ################
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME=""
-plugins=(git colorize colored-man-pages conda-env)
-fpath=(/opt/homebrew/share/zsh-completions $fpath)
-unsetopt BG_NICE
-source "$ZSH/oh-my-zsh.sh"   # OMZ will run compinit once with our styles.
-
-# History size override (keep values after OMZ may set its own defaults)
-HISTSIZE=200000
-SAVEHIST=200000
-
-################
-# Options, funcs
-################
-source "$ZDOTDIR/zoptions"
 source "$ZDOTDIR/zffs"
 source "$ZDOTDIR/zfgit"
 source "$ZDOTDIR/zfssh"
 source "$ZDOTDIR/zloadenv"
+
+# Coloured man pages (same colours as Oh My Zsh's colored-man-pages)
+man() {
+  LESS_TERMCAP_mb=$'\e[1;31m' LESS_TERMCAP_md=$'\e[1;31m' LESS_TERMCAP_me=$'\e[0m' \
+  LESS_TERMCAP_so=$'\e[1;33;44m' LESS_TERMCAP_se=$'\e[0m' \
+  LESS_TERMCAP_us=$'\e[1;32m' LESS_TERMCAP_ue=$'\e[0m' \
+  GROFF_NO_SGR=1 command man "$@"
+}
 
 ########################################
 # Generate SSH config from template once
@@ -85,33 +89,8 @@ source "$ZDOTDIR/zaliases"
 : "${CLOUDSDK_PYTHON:=/opt/homebrew/bin/python3}"
 export CLOUDSDK_PYTHON
 
-#############
-# Terminal
-#############
-export TERM="xterm-256color"
-
-##########################
-# Conda (managed by conda)
-# [replaced by canonical >>> conda initialize >>> block at end of file]
-##########################
-# __conda_setup="$("$HOME/miniconda3/bin/conda" 'shell.zsh' 'hook' 2>/dev/null)"
-# if [[ $? -eq 0 ]]; then
-#   eval "$__conda_setup"
-# else
-#   if [[ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]]; then
-#     . "$HOME/miniconda3/etc/profile.d/conda.sh"
-#   else
-#     path=("$HOME/miniconda3/bin" $path)
-#   fi
-# fi
-# unset __conda_setup
-
-# Load LS_COLORS from ~/.dircolors if present
-if command -v gdircolors >/dev/null 2>&1; then
-  eval "$(gdircolors -b ~/.dircolors 2>/dev/null || gdircolors -b)"
-elif command -v dircolors >/dev/null 2>&1; then
-  eval "$(dircolors -b ~/.dircolors 2>/dev/null || dircolors -b)"
-fi
+# TERM is NOT forced here: Ghostty sets TERM=xterm-ghostty, and its ssh-env
+# shell-integration feature uses xterm-256color for SSH sessions automatically.
 
 ##############################################################################################
 # MOTD disabled — replace `: << 'EOF'` with `cat << 'EOF'` below to re-enable
@@ -154,14 +133,28 @@ fi
 EOF
 ##############################################################################################
 
-# --- External plugins ---
-# Autosuggestions (ghost text from history)
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Autosuggestion ghost text — medium-light gray, visible but clearly secondary
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#9A989E"
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=200      # no suggestions for huge pasted commands
+ZSH_HIGHLIGHT_MAXLENGTH=1000             # keep long pastes responsive
 
-# Syntax highlighting (must be last plugin sourced)
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# --- External plugins (Homebrew; skipped if not installed) ---
+() {
+  local share=${${commands[brew]:-/opt/homebrew/bin/brew}:h:h}/share
+  [[ -r $share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] &&
+    source "$share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+  # Syntax highlighting must be the last plugin sourced
+  [[ -r $share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
+    source "$share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+}
 
-eval "$(starship init zsh)"
+# Prompt: starship init script cached; regenerated when starship is upgraded
+if (( $+commands[starship] )); then
+  if [[ ! -s $_zcache/starship.zsh || $commands[starship] -nt $_zcache/starship.zsh ]]; then
+    starship init zsh --print-full-init >| "$_zcache/starship.zsh"
+  fi
+  source "$_zcache/starship.zsh"
+fi
 
 # Machine-specific overrides (not tracked)
 [[ -f "${ZDOTDIR}/zlocal" ]] && source "${ZDOTDIR}/zlocal"

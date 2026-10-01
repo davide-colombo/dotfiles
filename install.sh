@@ -97,12 +97,19 @@ link_file "zsh/zffs" "${ZDOTDIR}/zffs"
 link_file "zsh/zfgit" "${ZDOTDIR}/zfgit"
 link_file "zsh/zfssh" "${ZDOTDIR}/zfssh"
 link_file "zsh/zloadenv" "${ZDOTDIR}/zloadenv"
+link_file "zsh/zpath" "${ZDOTDIR}/zpath"
 
 # Editor/tool configs
 link_file "vim/.vimrc" "${HOME}/.vimrc"
 link_file "nano/nanorc" "${HOME}/.config/nano/nanorc"
 link_file "starship/starship.toml" "${HOME}/.config/starship.toml"
 link_file "bat/batconfig" "${HOME}/.config/bat/config"
+link_file "dircolors/database" "${HOME}/.dircolors"
+
+# Ghostty: one config file, XDG location. On macOS also remove/merge
+# ~/Library/Application Support/com.mitchellh.ghostty/config.ghostty if present,
+# because that location is loaded too and takes precedence.
+link_file "ghostty/config.ghostty" "${HOME}/.config/ghostty/config.ghostty"
 
 # Optional local git config (gitignored in repo)
 link_file "git/gitconfig" "${HOME}/.gitconfig" true

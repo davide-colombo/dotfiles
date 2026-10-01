@@ -1,4 +1,6 @@
-format = """$directory$git_branch$git_status$conda$character"""
+# Shows only what applies: user@host over SSH, git info inside repos, active venv/conda env,
+# duration of slow commands, background jobs. Each module renders nothing when not relevant.
+format = """$username$hostname$directory$git_branch$git_commit$git_state$git_status$python$conda$cmd_duration$jobs$character"""
 add_newline = false
 
 [directory]
@@ -34,4 +36,41 @@ disabled = true
 disabled = true
 
 [python]
-disabled = true
+# Only an ACTIVATED virtual environment (no project detection, no `python --version` call).
+# Tip: `python3 -m venv .venv --prompt .` names the env after its project folder.
+format = '[(\($virtualenv\) )]($style)'
+style = "#D4620A"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[username]
+# Shown only over SSH or as root
+format = "[$user]($style)@"
+style_user = "bold #2E7D32"
+style_root = "bold red"
+
+[hostname]
+ssh_only = true
+format = "[$hostname]($style) "
+style = "bold #2E7D32"
+
+[git_commit]
+# Commit hash only when HEAD is detached
+only_detached = true
+format = "[$hash]($style) "
+style = "#D4620A"
+
+[git_state]
+# REBASING 2/5, MERGING, CHERRY-PICKING ...
+format = '[\($state( $progress_current/$progress_total)\)]($style) '
+style = "bold #D4620A"
+
+[cmd_duration]
+min_time = 3000
+format = "[$duration]($style) "
+style = "#9A989E"
+
+[jobs]
+format = "[$symbol$number]($style) "
+style = "#D4620A"

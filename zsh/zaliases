@@ -64,7 +64,8 @@ alias f="find_parallel "
 #######################
 # Homebrew
 #######################
-alias brewup='brew update && brew upgrade && brew upgrade --cask && brew autoremove && brew cleanup --prune=all -s && brew doctor'
+alias brewup='brew update && brew upgrade --no-ask && brew autoremove && brew cleanup --prune=all -s'
+alias brewdoctor='brew doctor'
 
 #####################
 # SSH helpers
@@ -94,7 +95,7 @@ alias gdf="git diff --color-words --unified=3 HEAD"
 # Grep
 ##############
 alias gsi="grep -rni "
-alias gs="grep -rn "
+alias grn="grep -rn "
 alias grepwi="grep -rnwi "
 alias grepw="grep -rnw "
 
@@ -150,3 +151,10 @@ alias pip='pip3'
 # GNU tool preferences
 #########################
 alias awk='gawk'
+
+#########################
+# Navigation / colour (previously provided by Oh My Zsh)
+#########################
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias grep='grep --color=auto'

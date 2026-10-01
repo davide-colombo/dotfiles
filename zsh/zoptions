@@ -1,20 +1,45 @@
 #############
 # Zsh options
 #############
-setopt AUTO_CD
-setopt AUTO_PUSHD PUSHD_IGNORE_DUPS
-setopt EXTENDED_HISTORY
-setopt SHARE_HISTORY
-setopt HIST_EXPIRE_DUPS_FIRST HIST_FIND_NO_DUPS HIST_IGNORE_ALL_DUPS
-setopt HIST_IGNORE_SPACE HIST_NO_FUNCTIONS HIST_REDUCE_BLANKS HIST_SAVE_NO_DUPS HIST_VERIFY
-setopt PROMPT_SUBST
-setopt EXTENDED_GLOB
-unsetopt BEEP
 
-# Prefix-based history search with arrow keys
+# History (macOS /etc/zshrc lowers these to 2000/1000, so they are set here)
+HISTSIZE=200000
+SAVEHIST=200000
+setopt EXTENDED_HISTORY SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS HIST_SAVE_NO_DUPS HIST_FIND_NO_DUPS
+setopt HIST_IGNORE_SPACE HIST_NO_FUNCTIONS HIST_REDUCE_BLANKS HIST_VERIFY
+
+# Navigation, globbing, misc
+setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_MINUS
+setopt EXTENDED_GLOB INTERACTIVE_COMMENTS LONG_LIST_JOBS PROMPT_SUBST
+setopt NO_BEEP NO_FLOW_CONTROL
+
+# Completion behaviour
+setopt AUTO_MENU COMPLETE_IN_WORD ALWAYS_TO_END
+
+#############
+# Key bindings
+#############
+# Emacs keymap explicitly: EDITOR=vim would otherwise make zsh start in vi mode.
+bindkey -e
+
+# Up/Down: prefix-based history search (normal and application cursor modes)
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
-bindkey "^[[A" up-line-or-beginning-search
-bindkey "^[[B" down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
 
+# Home/End and Ctrl+Left/Right. Option+Left/Right and Cmd+Left/Right are already
+# translated by Ghostty to ESC-b/ESC-f and ^A/^E, which the emacs keymap handles.
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+
+# Ctrl-X Ctrl-E: edit the current command line in $EDITOR
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
