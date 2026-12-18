@@ -10,7 +10,6 @@ This repository contains configuration for zsh, bash (EOS/HPC), git, ssh, vim, n
 
 Required:
 - zsh
-- oh-my-zsh
 - git
 
 Optional (configs included in this repo):
@@ -51,7 +50,7 @@ Use `zsh/zlocal` for machine-specific settings that should not be committed. Thi
 Example:
 
 ```zsh
-# ~/.dotfiles/zsh/zlocal
+# ~/dotfiles/zsh/zlocal
 export PATH="$HOME/custom/bin:$PATH"
 alias workproj='cd $HOME/Desktop/my-project'
 ```

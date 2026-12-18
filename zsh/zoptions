@@ -9,6 +9,45 @@ setopt EXTENDED_HISTORY SHARE_HISTORY
 setopt HIST_IGNORE_ALL_DUPS HIST_SAVE_NO_DUPS HIST_FIND_NO_DUPS
 setopt HIST_IGNORE_SPACE HIST_NO_FUNCTIONS HIST_REDUCE_BLANKS HIST_VERIFY
 
+# Discard definite command-lookup failures without leaving a recallable event.
+# Keep compound and expansion-dependent lines because their execution is contextual.
+_zsh_ignore_missing_command() {
+  setopt localoptions extendedglob
+  local -a words=( ${(z)${1%$'\n'}} )
+  local name=${(Q)words[1]} word dir
+  [[ $name == [[:alnum:]_./+-]## ]] || return 0
+  builtin whence -- "$name" >/dev/null 2>&1 && return 0
+  [[ -o correct || -o correctall ]] && return 0
+
+  for word in "${words[@]:1}"; do
+    (( ${+galiases[$word]} )) && return 0
+    [[ $word == \'[^\']#\' || $word == \"[^\"\$\`\\]#\" ]] && continue
+    [[ $word == \=* || $word == *[\;\|\&\<\>\(\)\{\}\$\`\*\?\[\]\~\^\#\\]* ]] && return 0
+  done
+
+  # AUTO_CD, CDPATH and non-executable files have their own shell behavior.
+  if [[ -o autocd ]]; then
+    [[ -d $name || -o cdablevars ]] && return 0
+    for dir in "${cdpath[@]}"; do
+      [[ -d ${dir:-.}/$name ]] && return 0
+    done
+  fi
+  if [[ $name == */* ]]; then
+    [[ -e $name || -L $name ]] && return 0
+  else
+    for dir in "${path[@]}"; do
+      [[ -e ${dir:-.}/$name || -L ${dir:-.}/$name ]] && return 0
+    done
+  fi
+
+  # In zshaddhistory, fc -p uses a temporary, fileless history context
+  # and Zsh restores the original context automatically before execution.
+  builtin fc -p
+}
+zmodload zsh/parameter
+autoload -Uz add-zsh-hook
+add-zsh-hook zshaddhistory _zsh_ignore_missing_command
+
 # Navigation, globbing, misc
 setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_MINUS
 setopt EXTENDED_GLOB INTERACTIVE_COMMENTS LONG_LIST_JOBS PROMPT_SUBST
